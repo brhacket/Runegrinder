@@ -34,21 +34,47 @@ keystones, visceral gore, and one-thumb twin-stick controls.
 - **Persistence** — full save/load to `user://savegame.json`
   (character, passives, level/xp, floor, controls settings).
 
-## Running
+## Playing
 
-Open the project in **Godot 4.8** (any 4.x ≥ 4.3 should work):
+Three ways, from fastest to most native:
+
+1. **Web build (works today, no install)** —
+   `build/web/` is a complete HTML5 export (Godot 4.7.1 wasm engine + game
+   pck). Serve it and open in any browser (desktop or phone):
+
+   ```bash
+   python3 tools/serve_web.py 8123   # then open http://localhost:8123
+   ```
+
+2. **APK (install on an Android phone)** —
+   `build/runegrinder.apk` (41 MB, signed with `build/debug.keystore`,
+   alias `androiddebugkey` / password `android`). It wraps the web build in a
+   native WebView with a local asset server, landscape fullscreen, touch
+   input. Rebuild any time with `tools/build_web_apk.sh`.
+   *Enable "Install unknown apps" for your file manager/browser to sideload.*
+
+3. **Native Godot Android export (best, on your machine)** —
+   The project ships `export_presets.cfg` with Android + Web presets. With
+   Godot 4.8 + Android export templates + Android SDK installed:
+
+   ```bash
+   godot --headless --path . --export-debug Android runegrinder.apk
+   ```
+
+   This produces a fully native `libgodot.so` APK (no WebView). The sandbox
+   used to build this repo cannot download Google's SDK/NDK or Godot's
+   android templates (host allowlist), which is why (2) exists.
+
+### Desktop / editor
+
+Open the project in **Godot 4.8** (any 4.x ≥ 4.3 should work) and press **F5**:
 
 ```bash
 godot --path .            # desktop play
 godot --path . --headless # CI / smoke
 ```
 
-Or press **F5** in the editor. First run imports assets automatically.
-
-### Mobile export
-
-`Project → Export…` → add Android/iOS preset (install export templates via
-`Editor → Manage Export Templates`). The project is already configured for
+First run imports assets automatically. The project is configured for
 mobile: `gl_compatibility` renderer, sensor landscape orientation,
 `texture_filter = nearest`, touch input native (emulation off).
 
