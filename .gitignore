@@ -1,0 +1,11 @@
+# Godot 4+ cache
+.godot/
+*.translation
+# Export artifacts
+*.apk
+*.aab
+*.ipa
+*.zip
+build/
+# OS
+.DS_Store
